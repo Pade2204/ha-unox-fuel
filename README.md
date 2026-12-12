@@ -1,6 +1,6 @@
 # Uno-X Fuel Denmark for Home Assistant
 
-[![Validate](https://github.com/Pade2204/ha-unox-fuel/actions/workflows/validate.yml/badge.svg)](https://github.com/Pade2204/ha-unox-fuel/actions/workflows/validate.yml)
+[![Validate](https://github.com/Pade2204/ha-unox-fuel/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Pade2204/ha-unox-fuel/actions/workflows/validate.yml)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 
 A custom integration that brings fuel prices from **Uno-X stations in Denmark** into Home Assistant, using Uno-X Mobility's official fuel price API.
