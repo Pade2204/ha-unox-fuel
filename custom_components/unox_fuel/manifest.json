@@ -1,0 +1,11 @@
+{
+  "domain": "unox_fuel",
+  "name": "Uno-X Fuel Denmark",
+  "codeowners": ["@Pade2204"],
+  "config_flow": true,
+  "documentation": "https://github.com/Pade2204/ha-unox-fuel",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Pade2204/ha-unox-fuel/issues",
+  "requirements": [],
+  "version": "0.7.0"
+}

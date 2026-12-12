@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Uno-X Fuel Denmark",
+        "description": "Enter the client ID and client secret you received from Uno-X for the fuel price API.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Uno-X rejected the client ID or client secret.",
+      "cannot_connect": "Could not connect to the Uno-X API. Try again later.",
+      "unknown": "Unexpected error. See the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "These Uno-X credentials are already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Uno-X options",
+        "data": {
+          "radius_km": "Radius for nearby stations (km)",
+          "enable_geo_location": "Show nearby stations on the map"
+        }
+      }
+    }
+  }
+}

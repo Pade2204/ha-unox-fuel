@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Uno-X Fuel Denmark",
+        "description": "Indtast det client ID og client secret, du har fået fra Uno-X til brændstofpris-API'et.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Uno-X afviste client ID eller client secret.",
+      "cannot_connect": "Kunne ikke forbinde til Uno-X API'et. Prøv igen senere.",
+      "unknown": "Uventet fejl. Se Home Assistant-loggen."
+    },
+    "abort": {
+      "already_configured": "Disse Uno-X-oplysninger er allerede sat op."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Uno-X indstillinger",
+        "data": {
+          "radius_km": "Radius for stationer i nærheden (km)",
+          "enable_geo_location": "Vis stationer i nærheden på kortet"
+        }
+      }
+    }
+  }
+}
