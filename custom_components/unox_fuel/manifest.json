@@ -7,5 +7,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Pade2204/ha-unox-fuel/issues",
   "requirements": [],
-  "version": "0.7.0"
+  "version": "0.7.1"
 }
