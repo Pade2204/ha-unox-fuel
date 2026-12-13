@@ -25,7 +25,7 @@ It shows the cheapest E95, E100 and diesel price near your home, the lowest and 
 
 You need your own API credentials (**client ID** and **client secret**) for Uno-X's fuel price API. The integration does not include any credentials.
 
-**How to get them:** contact Uno-X Mobility Danmark A/S and ask for access to their fuel price API (*brændstofpris-API*). Uno-X customer service can be reached at **info@unox.dk** or **+45 7012 5678**. Uno-X's [API documentation (PDF)](https://www.datocms-assets.com/133822/1767622039-braendstof-api-dokumentation.pdf) describes the API and how access works.
+**How to get them:** request your own personal API key (client ID and client secret) from Uno-X on their fuel price page: [unoxmobility.dk/privat/braendstofpriser](https://unoxmobility.dk/privat/braendstofpriser#pris-api) (section *Pris-API*). Uno-X's [API documentation (PDF)](https://www.datocms-assets.com/133822/1767622039-braendstof-api-dokumentation.pdf) describes the API. The API allows one request per key every 30 seconds; the integration polls every 15 minutes.
 
 Since January 2026, Danish fuel companies have been required to publish station prices through an API (*brændstofprisbekendtgørelsen §16a*), which is the API this integration uses.
 

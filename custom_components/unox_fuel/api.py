@@ -18,7 +18,7 @@ from .const import (
     STATIONS_URL,
     TOKEN_REFRESH_MARGIN_SECONDS,
     TOKEN_RETRY_DELAYS_SECONDS,
-    TOKEN_URL,
+    TOKEN_URLS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -246,6 +246,8 @@ class UnoXApiClient:
         self._token_expires_at: datetime | None = None
         self._last_data_request: float = 0.0
         self._token_lock = asyncio.Lock()
+        # The address that last worked is tried first.
+        self._token_urls: list[str] = list(TOKEN_URLS)
 
     async def validate_credentials(self) -> None:
         await self._ensure_token(force=True)
@@ -344,11 +346,22 @@ class UnoXApiClient:
         for delay in (0, *TOKEN_RETRY_DELAYS_SECONDS):
             if delay:
                 await asyncio.sleep(delay)
-            try:
-                payload = await self._post_token()
-            except UnoXTokenUnavailable as err:
-                last_err = err
-                _LOGGER.debug("Temporary Uno-X token error: %s", err)
+
+            payload: dict[str, Any] | None = None
+            for url in list(self._token_urls):
+                try:
+                    payload = await self._post_token(url)
+                except UnoXTokenUnavailable as err:
+                    last_err = err
+                    _LOGGER.debug("Temporary Uno-X token error from %s: %s", url, err)
+                    continue
+                if url != self._token_urls[0]:
+                    _LOGGER.info("Uno-X token endpoint %s works, using it from now on", url)
+                    self._token_urls.remove(url)
+                    self._token_urls.insert(0, url)
+                break
+
+            if payload is None:
                 continue
 
             access_token = payload.get("access_token")
@@ -368,10 +381,10 @@ class UnoXApiClient:
         assert last_err is not None
         raise last_err
 
-    async def _post_token(self) -> dict[str, Any]:
+    async def _post_token(self, url: str) -> dict[str, Any]:
         try:
             async with self._session.post(
-                TOKEN_URL,
+                url,
                 auth=BasicAuth(self._client_id, self._client_secret),
                 data={"grant_type": "client_credentials"},
                 timeout=_REQUEST_TIMEOUT,

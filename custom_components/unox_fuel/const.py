@@ -13,7 +13,11 @@ RADIUS_OPTIONS = [10, 20, 30]
 CONF_ENABLE_GEO_LOCATION = "enable_geo_location"
 DEFAULT_ENABLE_GEO_LOCATION = True
 
-TOKEN_URL = "https://auth.unoxmobility.net/realms/production-api-gateway/protocol/openid-connect/token"
+# Token endpoint from Uno-X's API documentation (realm "production-apigateway").
+TOKEN_URL = "https://auth.unoxmobility.net/realms/production-apigateway/protocol/openid-connect/token"
+# Older address used by versions before 0.7.2; only tried if TOKEN_URL fails.
+TOKEN_URL_LEGACY = "https://auth.unoxmobility.net/realms/production-api-gateway/protocol/openid-connect/token"
+TOKEN_URLS = (TOKEN_URL, TOKEN_URL_LEGACY)
 STATIONS_URL = "https://api.unoxmobility.net/gasstations/v1/getStationsAndPrices"
 
 DEFAULT_SCAN_INTERVAL_MINUTES = 15
